@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌤️ Weather App</h1>
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Enter city name..." 
+                    class="search-input"
+                >
+                <button id="searchBtn" class="search-btn">Search</button>
+                <button id="locationBtn" class="location-btn" title="Use current location">📍</button>
+            </div>
+            <div id="errorMessage" class="error-message"></div>
+        </header>
+
+        <main>
+            <div id="loading" class="loading">Loading weather data...</div>
+            
+            <div id="weatherContainer" class="weather-container hidden">
+                <!-- Current Weather Section -->
+                <section class="current-weather">
+                    <div class="location-info">
+                        <h2 id="location"></h2>
+                        <p id="date"></p>
+                    </div>
+
+                    <div class="weather-main">
+                        <div class="temperature-section">
+                            <div class="weather-icon" id="weatherIcon">🌡️</div>
+                            <div class="temperature-info">
+                                <span class="temperature" id="temperature">--°C</span>
+                                <span class="weather-description" id="weatherDesc">--</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weather Details Grid -->
+                    <div class="weather-details">
+                        <div class="detail-card">
+                            <div class="detail-icon">💨</div>
+                            <div class="detail-content">
+                                <p class="detail-label">Wind Speed</p>
+                                <p class="detail-value" id="windSpeed">-- km/h</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <div class="detail-icon">💧</div>
+                            <div class="detail-content">
+                                <p class="detail-label">Humidity</p>
+                                <p class="detail-value" id="humidity">--%</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <div class="detail-icon">🔍</div>
+                            <div class="detail-content">
+                                <p class="detail-label">Pressure</p>
+                                <p class="detail-value" id="pressure">-- hPa</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <div class="detail-icon">👁️</div>
+                            <div class="detail-content">
+                                <p class="detail-label">Visibility</p>
+                                <p class="detail-value" id="visibility">-- km</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <div class="detail-icon">🌡️</div>
+                            <div class="detail-content">
+                                <p class="detail-label">Feels Like</p>
+                                <p class="detail-value" id="feelsLike">--°C</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <div class="detail-icon">☁️</div>
+                            <div class="detail-content">
+                                <p class="detail-label">Cloud Cover</p>
+                                <p class="detail-value" id="cloudCover">--%</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sun Info -->
+                    <div class="sun-info">
+                        <div class="sun-card">
+                            <div class="sun-icon">🌅</div>
+                            <div>
+                                <p class="sun-label">Sunrise</p>
+                                <p class="sun-time" id="sunrise">--:--</p>
+                            </div>
+                        </div>
+                        <div class="sun-card">
+                            <div class="sun-icon">🌇</div>
+                            <div>
+                                <p class="sun-label">Sunset</p>
+                                <p class="sun-time" id="sunset">--:--</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Forecast Section -->
+                <section class="forecast-section">
+                    <h3>5-Day Forecast</h3>
+                    <div id="forecastContainer" class="forecast-container"></div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <p>Weather data provided by Open-Meteo API | © 2026</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
